@@ -70,7 +70,7 @@ module.exports = {
     PRESENCE: {
         ENABLED: true,
         STATUS: "online", // [online | idle | dnd | invisible]
-        TYPE: "LISTENING", // [PLAYING | LISTENING | WATCHING | COMPETING | STREAMING]
+        TYPE: "WATCHING", // [PLAYING | LISTENING | WATCHING | COMPETING | STREAMING]
         MESSAGE: `around sanctuary`, // status message use : {members} or {servers}
     },
 }
