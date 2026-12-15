@@ -51,6 +51,11 @@ module.exports = class Console {
             message = content.stack ? content.stack.split('\n')[0] : content.message;
         }
 
-        return console.log(`• [ ${label.padEnd(9)} ] => ${message}${fileInfo}`);
+        // return console.log(`• [ ${label.padEnd(9)} ] => ${message}${fileInfo}`);
+
+        const alertTypes = new Set(["scheduler", "warn", "log", "debug", "api", "role"]);
+        const prefix = type === "error" ? "[x]" : alertTypes.has(type) ? "[!]" : " • ";
+
+        return console.log(`${prefix} [ ${label.padEnd(9)} ] => ${message}${fileInfo}`);
     }
 };
