@@ -21,8 +21,8 @@ module.exports = {
         // const textTitle = new TextDisplayBuilder().setContent(title)
         // const textLyrics = new TextDisplayBuilder().setContent(lyrics)
 
-        const audioSource = 'src/assets/luna+ ost. we gather once more.mp3';
-        const attachmentName = 'luna_ost_we_gather_once_more.mp3';
+        const audioSource = 'src/assets/luna+ ost. we gather once again.mp3';
+        const attachmentName = 'luna+ ost. we gather once again.mp3';
         const attachment = new AttachmentBuilder(audioSource, { name: attachmentName });
         // const file = new FileBuilder().setURL(`attachment://${attachmentName}`);
 
