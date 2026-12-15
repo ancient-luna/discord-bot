@@ -23,5 +23,5 @@ module.exports = (client) => {
         }
     };
     loadCommands(join(__dirname, "..", "commands", "message"));
-    client.console.log(`Loaded: ${count}`, "cmd");
+    client.console.log(`Loaded ${count}`, "cmd");
 }

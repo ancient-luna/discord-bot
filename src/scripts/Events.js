@@ -26,5 +26,5 @@ module.exports = (client) => {
     }
     count++;
   }
-  client.console.log(`Loaded: ${count}`, "event");
+  client.console.log(`Loaded ${count}`, "event");
 };

@@ -22,5 +22,5 @@ module.exports = (client) => {
     client.ButtonInt.set(buttons.id, buttons);
     count++;
   }
-  client.console.log(`Loaded: ${count}`, "button");
+  client.console.log(`Loaded ${count}`, "button");
 };

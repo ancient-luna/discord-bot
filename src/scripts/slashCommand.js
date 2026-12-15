@@ -30,5 +30,5 @@ module.exports = (client) => {
     };
 
     loadCommands(join(__dirname, "..", "commands", "slash"));
-    client.console.log(`Loaded: ${count}`, "scmd");
+    client.console.log(`Loaded ${count}`, "scmd");
 };
