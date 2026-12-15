@@ -142,8 +142,8 @@ async function sendRadianceMessage(client) {
         const radius = 16;
 
         const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        gradient.addColorStop(0, '#0f1114');
-        gradient.addColorStop(1, '#22272e');
+        gradient.addColorStop(0, '#000000ff');
+        gradient.addColorStop(1, '#252525ff');
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -279,7 +279,7 @@ async function sendRadianceMessage(client) {
 
     } catch (error) {
         client.console.log(`Error sending radiance message: ${error.message}`, "error");
-        console.error(error);
+        // console.error(error);
     }
 }
 
