@@ -22,10 +22,10 @@ jobs:
           cp -r . "$APP_DIR/"
           cd "$APP_DIR"
 
-          npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
+          /usr/bin/npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
 
       - name: Start or restart bot with PM2
         run: |
           cd "$HOME/discord-bot"
-          pm2 startOrRestart npm --name "discord-bot" -- start
-          pm2 save
+          /usr/bin/pm2 startOrRestart index.js --name "discord-bot" --interpreter /usr/bin/node
+          /usr/bin/pm2 save
