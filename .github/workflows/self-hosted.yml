@@ -16,17 +16,16 @@ jobs:
 
       - name: Sync files and install dependencies
         run: |
-          APP_DIR="/root/discord-bot"
+          APP_DIR="$HOME/discord-bot"
           mkdir -p "$APP_DIR"
 
-          # Copy updated files while preserving local .env and node_modules
           cp -r . "$APP_DIR/"
           cd "$APP_DIR"
 
-          npm install --legacy-peer-deps
+          npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
 
       - name: Start or restart bot with PM2
         run: |
-          cd /root/discord-bot
+          cd "$HOME/discord-bot"
           pm2 startOrRestart npm --name "discord-bot" -- start
           pm2 save
