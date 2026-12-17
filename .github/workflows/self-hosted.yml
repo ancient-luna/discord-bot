@@ -43,14 +43,32 @@ jobs:
           /usr/bin/npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
 
       - name: Start or restart bot with PM2
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          COMMAND_PREFIX: ${{ secrets.COMMAND_PREFIX }}
+          DOTENV_CONFIG_QUIET: ${{ secrets.DOTENV_CONFIG_QUIET }}
+          RES_API: ${{ secrets.RES_API }}
+          WEBHOOK_ALLIANCE: ${{ secrets.WEBHOOK_ALLIANCE }}
         run: |
           APP_DIR="$HOME/discord-bot"
           cd "$APP_DIR"
+
+          cat <<EOF > "$APP_DIR/.env"
+          TOKEN=${TOKEN}
+          COMMAND_PREFIX=${COMMAND_PREFIX}
+          DOTENV_CONFIG_QUIET=${DOTENV_CONFIG_QUIET}
+          RES_API=${RES_API}
+          WEBHOOK_ALLIANCE=${WEBHOOK_ALLIANCE}
+          EOF
+          chmod 600 "$APP_DIR/.env"
 
           cat <<'EOF' > "$APP_DIR/run-bot.sh"
           #!/usr/bin/env bash
           set -e
           cd "$(dirname "$0")"
+          set -a
+          [ -f .env ] && . ./.env
+          set +a
           exec /usr/bin/npm start
           EOF
           chmod +x "$APP_DIR/run-bot.sh"
