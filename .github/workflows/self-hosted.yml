@@ -19,11 +19,26 @@ jobs:
           APP_DIR="$HOME/discord-bot"
           mkdir -p "$APP_DIR"
 
-          if command -v rsync >/dev/null 2>&1; then
-            rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='.env' ./ "$APP_DIR/"
-          else
-            find . -maxdepth 1 ! -name '.' ! -name '..' ! -name '.git' ! -name '.github' ! -name 'node_modules' ! -name '.env' -exec cp -rf {} "$APP_DIR/" +
-          fi
+          for item in ./*; do
+            base="$(basename "$item")"
+            case "$base" in
+              .git|.github|node_modules|.env)
+                continue
+                ;;
+            esac
+            cp -rf "$item" "$APP_DIR/"
+          done
+
+          # Also copy hidden dotfiles (like .eslintrc or .babelrc) except .git, .github, .env, node_modules
+          for dotfile in .[!.]*; do
+            [ -e "$dotfile" ] || continue
+            case "$dotfile" in
+              .git|.github|.env|node_modules)
+                continue
+                ;;
+            esac
+            cp -rf "$dotfile" "$APP_DIR/"
+          done
 
           cd "$APP_DIR"
           /usr/bin/npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
