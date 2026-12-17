@@ -18,7 +18,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          DOCKER_BUILDKIT=1 docker build --network=host -t ancient-luna-bot .
+          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S DOCKER_BUILDKIT=1 docker build --network=host -t ancient-luna-bot .
 
       - name: Run Docker Compose
         env:
@@ -29,8 +29,9 @@ jobs:
           WEBHOOK_ALLIANCE: ${{ secrets.WEBHOOK_ALLIANCE }}
         run: |
           # Run the Docker Compose with branch-specific service
-          docker compose up -d --force-recreate
+          # -E preserves the environment variables so they are passed to the container
+          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S -E docker compose up -d --force-recreate
 
       - name: Run Docker Image Prune
         run: |
-          docker image prune -f
+          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S docker image prune -f
