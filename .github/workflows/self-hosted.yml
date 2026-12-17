@@ -29,7 +29,6 @@ jobs:
             cp -rf "$item" "$APP_DIR/"
           done
 
-          # Also copy hidden dotfiles (like .eslintrc or .babelrc) except .git, .github, .env, node_modules
           for dotfile in .[!.]*; do
             [ -e "$dotfile" ] || continue
             case "$dotfile" in
@@ -45,6 +44,16 @@ jobs:
 
       - name: Start or restart bot with PM2
         run: |
-          cd "$HOME/discord-bot"
-          /usr/bin/pm2 startOrRestart index.js --name "discord-bot" --interpreter /usr/bin/node
+          APP_DIR="$HOME/discord-bot"
+          cd "$APP_DIR"
+
+          cat <<'EOF' > "$APP_DIR/run-bot.sh"
+          #!/usr/bin/env bash
+          set -e
+          cd "$(dirname "$0")"
+          exec /usr/bin/npm start
+          EOF
+          chmod +x "$APP_DIR/run-bot.sh"
+
+          /usr/bin/pm2 startOrRestart "$APP_DIR/run-bot.sh" --name "discord-bot" --interpreter /usr/bin/bash
           /usr/bin/pm2 save
