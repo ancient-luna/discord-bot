@@ -1,14 +1,12 @@
-name: Docker Build Workflow
+name: Deploy Discord Bot
 
 on:
   push:
-    branches: [deploy]
-  pull_request:
-    branches: [deploy]
+    branches: [deploy-v2]
 
 jobs:
-  build:
-    runs-on: self-hosted
+  deploy:
+    runs-on: ARM64
 
     steps:
       - name: Checkout repository
@@ -16,22 +14,19 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Build Docker image
+      - name: Sync files and install dependencies
         run: |
-          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S DOCKER_BUILDKIT=1 docker build --network=host -t ancient-luna-bot .
+          APP_DIR="/root/discord-bot"
+          mkdir -p "$APP_DIR"
 
-      - name: Run Docker Compose
-        env:
-          TOKEN: ${{ secrets.TOKEN }}
-          COMMAND_PREFIX: ${{ secrets.COMMAND_PREFIX }}
-          DOTENV_CONFIG_QUIET: ${{ secrets.DOTENV_CONFIG_QUIET }}
-          RES_API: ${{ secrets.RES_API }}
-          WEBHOOK_ALLIANCE: ${{ secrets.WEBHOOK_ALLIANCE }}
-        run: |
-          # Run the Docker Compose with branch-specific service
-          # -E preserves the environment variables so they are passed to the container
-          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S -E docker compose up -d --force-recreate
+          # Copy updated files while preserving local .env and node_modules
+          cp -r . "$APP_DIR/"
+          cd "$APP_DIR"
 
-      - name: Run Docker Image Prune
+          npm install --legacy-peer-deps
+
+      - name: Start or restart bot with PM2
         run: |
-          echo "${{ secrets.SUDO_PASSWORD }}" | sudo -S docker image prune -f
+          cd /root/discord-bot
+          pm2 startOrRestart npm --name "discord-bot" -- start
+          pm2 save
