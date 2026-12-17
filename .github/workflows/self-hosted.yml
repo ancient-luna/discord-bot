@@ -19,9 +19,13 @@ jobs:
           APP_DIR="$HOME/discord-bot"
           mkdir -p "$APP_DIR"
 
-          cp -r . "$APP_DIR/"
-          cd "$APP_DIR"
+          if command -v rsync >/dev/null 2>&1; then
+            rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='.env' ./ "$APP_DIR/"
+          else
+            find . -maxdepth 1 ! -name '.' ! -name '..' ! -name '.git' ! -name '.github' ! -name 'node_modules' ! -name '.env' -exec cp -rf {} "$APP_DIR/" +
+          fi
 
+          cd "$APP_DIR"
           /usr/bin/npm install --legacy-peer-deps --maxsockets=3 --fetch-retries=5
 
       - name: Start or restart bot with PM2
