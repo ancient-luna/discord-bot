@@ -55,5 +55,6 @@ jobs:
           EOF
           chmod +x "$APP_DIR/run-bot.sh"
 
-          /usr/bin/pm2 startOrRestart "$APP_DIR/run-bot.sh" --name "discord-bot" --interpreter /usr/bin/bash
+          /usr/bin/pm2 delete discord-bot >/dev/null 2>&1 || true
+          /usr/bin/pm2 start "$APP_DIR/run-bot.sh" --name "discord-bot" --interpreter /usr/bin/bash
           /usr/bin/pm2 save
